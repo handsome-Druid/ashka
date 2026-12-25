@@ -94,7 +94,7 @@ def _provide(provide: Callable[P, R]) -> Callable[P, R]:
 
             factory_type = _guess_factory_type(func)
 
-            type_hints = get_type_hints(func)
+            type_hints = get_type_hints(func, include_extras=True)
 
             if return_ not in type_hints:
                 raise MissingReturnHintError(source)
